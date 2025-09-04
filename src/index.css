@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* WebX Design System - Purple theme with minimalist approach
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 20%;
+
+    /* Card styling */
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 20%;
+
+    /* Popover styling */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 20%;
+
+    /* Purple theme - primary brand colors */
+    --primary: 258 90% 66%;
+    --primary-light: 258 100% 80%;
+    --primary-dark: 258 90% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary purple tones */
+    --secondary: 258 30% 96%;
+    --secondary-foreground: 258 90% 30%;
+
+    /* Muted styling */
+    --muted: 220 15% 96%;
+    --muted-foreground: 220 15% 45%;
+
+    /* Accent colors */
+    --accent: 258 60% 94%;
+    --accent-foreground: 258 90% 40%;
+
+    /* Status colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border and input styling */
+    --border: 220 15% 90%;
+    --input: 220 15% 94%;
+    --ring: 258 90% 66%;
+
+    /* WebX specific design tokens */
+    --purple-50: 258 100% 98%;
+    --purple-100: 258 60% 95%;
+    --purple-200: 258 60% 88%;
+    --purple-300: 258 60% 78%;
+    --purple-400: 258 75% 70%;
+    --purple-500: 258 90% 66%;
+    --purple-600: 258 90% 55%;
+    --purple-700: 258 90% 45%;
+    --purple-800: 258 90% 35%;
+    --purple-900: 258 90% 25%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--purple-500)), hsl(var(--purple-600)));
+    --gradient-card: linear-gradient(135deg, hsl(var(--purple-50)), hsl(var(--background)));
+    --gradient-cta: linear-gradient(135deg, hsl(var(--purple-600)), hsl(var(--purple-700)));
+
+    /* Shadows */
+    --shadow-soft: 0 2px 20px -4px hsl(var(--purple-500) / 0.1);
+    --shadow-medium: 0 8px 30px -8px hsl(var(--purple-500) / 0.2);
+    --shadow-strong: 0 20px 40px -12px hsl(var(--purple-500) / 0.3);
+    --shadow-glow: 0 0 40px hsl(var(--purple-500) / 0.3);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode maintains purple theme but inverted */
+    --background: 220 20% 8%;
+    --foreground: 0 0% 95%;
+    --card: 220 20% 10%;
+    --card-foreground: 0 0% 95%;
+    --primary: 258 90% 70%;
+    --primary-foreground: 220 20% 8%;
+    --secondary: 220 20% 15%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 220 20% 15%;
+    --muted-foreground: 220 10% 65%;
+    --accent: 220 20% 15%;
+    --accent-foreground: 0 0% 95%;
+    --border: 220 20% 20%;
+    --input: 220 20% 15%;
+    --ring: 258 90% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+    scroll-behavior: smooth;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Hero button variants */
+  .btn-hero {
+    background: linear-gradient(135deg, hsl(var(--purple-600)), hsl(var(--purple-700)));
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    font-weight: 500;
+    box-shadow: 0 8px 30px -8px hsl(var(--purple-500) / 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-hero:hover {
+    box-shadow: 0 20px 40px -12px hsl(var(--purple-500) / 0.3);
+    transform: scale(1.05);
+  }
+
+  .btn-hero-outline {
+    border: 2px solid hsl(var(--purple-500));
+    color: hsl(var(--purple-600));
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+  }
+
+  .btn-hero-outline:hover {
+    background: hsl(var(--purple-50));
+    transform: scale(1.05);
+  }
+
+  /* Card components */
+  .card-feature {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 2px 20px -4px hsl(var(--purple-500) / 0.1);
+    border: 1px solid hsl(var(--purple-100));
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-feature:hover {
+    box-shadow: 0 8px 30px -8px hsl(var(--purple-500) / 0.2);
+    transform: translateY(-4px);
+  }
+
+  .card-portfolio {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 2px 20px -4px hsl(var(--purple-500) / 0.1);
+    border: 1px solid hsl(var(--purple-100));
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-portfolio:hover {
+    box-shadow: 0 20px 40px -12px hsl(var(--purple-500) / 0.3);
+    transform: scale(1.05);
+  }
+
+  /* Animation utilities */
+  .fade-in {
+    animation: fade-in-custom 0.7s ease-out;
+  }
+
+  .slide-up {
+    animation: slide-up-custom 0.7s ease-out;
+  }
+
+  .glow-on-hover:hover {
+    animation: glow 2s infinite;
+  }
+
+  /* Custom keyframes */
+  @keyframes fade-in-custom {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-up-custom {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes glow {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(var(--purple-500) / 0.3); 
+    }
+    50% { 
+      box-shadow: 0 0 40px hsl(var(--purple-500) / 0.5); 
+    }
+  }
+}
